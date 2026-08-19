@@ -1,0 +1,400 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --pink: #ff4f81;
+  --hot: #ff2f68;
+  --soft: #ffd6e1;
+  --cream: #fff8f5;
+  --ink: #24151b;
+  --muted: #725a63;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: "Montserrat", sans-serif;
+  overflow-x: hidden;
+}
+
+#hearts {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 10;
+  overflow: hidden;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -40px;
+  animation: floatUp linear forwards;
+  opacity: .75;
+  filter: drop-shadow(0 5px 12px rgba(255, 47, 104, .18));
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: .75; }
+  to { transform: translateY(-115vh) rotate(35deg); opacity: 0; }
+}
+
+.hero {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 22px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(255, 115, 150, .22), transparent 35%),
+    linear-gradient(180deg, #fff8f5 0%, #ffe9ef 100%);
+}
+
+.glow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: rgba(255, 79, 129, .12);
+  filter: blur(70px);
+  animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  50% { transform: scale(1.18); opacity: .65; }
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--pink);
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 {
+  font-family: "Caveat", cursive;
+  font-size: clamp(100px, 18vw, 190px);
+  line-height: .85;
+  margin: 18px 0 28px;
+  color: #2b1820;
+  position: relative;
+  z-index: 1;
+}
+
+.hero h1 span {
+  display: inline-block;
+  font-family: sans-serif;
+  font-size: .25em;
+  margin-left: 12px;
+  vertical-align: top;
+  transform: rotate(12deg);
+  animation: heartbeat 1.2s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1) rotate(12deg); }
+  15% { transform: scale(1.22) rotate(12deg); }
+  30% { transform: scale(1) rotate(12deg); }
+}
+
+.subtitle {
+  max-width: 520px;
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 15px;
+  position: relative;
+  z-index: 1;
+}
+
+.start-btn,
+.modal-card button {
+  margin-top: 32px;
+  border: 0;
+  border-radius: 999px;
+  padding: 15px 26px;
+  background: #24151b;
+  color: white;
+  font: 600 13px "Montserrat", sans-serif;
+  cursor: pointer;
+  transition: .25s;
+  position: relative;
+  z-index: 1;
+}
+
+.start-btn:hover,
+.modal-card button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(36, 21, 27, .2);
+}
+
+.story {
+  max-width: 920px;
+  margin: auto;
+  padding: 120px 22px;
+  display: grid;
+  gap: 28px;
+}
+
+.card {
+  border-radius: 28px;
+  padding: 55px;
+  background: white;
+  box-shadow: 0 20px 70px rgba(55, 20, 30, .07);
+  position: relative;
+  overflow: hidden;
+}
+
+.card.dark {
+  background: #271820;
+  color: white;
+}
+
+.card.highlight {
+  background: linear-gradient(135deg, #ff6d96, #ff3f73);
+  color: white;
+}
+
+.card .number {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  opacity: .55;
+}
+
+.card h2 {
+  font-family: "Caveat", cursive;
+  font-size: clamp(38px, 6vw, 58px);
+  line-height: 1;
+  margin: 18px 0;
+}
+
+.card p {
+  max-width: 650px;
+  line-height: 1.9;
+  font-size: 14px;
+  opacity: .8;
+}
+
+.question {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 60px 20px;
+  background: #24151b;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.question::before,
+.question::after {
+  content: "♥";
+  position: absolute;
+  color: rgba(255, 79, 129, .07);
+  font-size: 400px;
+  font-family: serif;
+}
+
+.question::before { left: -170px; top: -80px; transform: rotate(-15deg); }
+.question::after { right: -180px; bottom: -120px; transform: rotate(15deg); }
+
+.question-box {
+  text-align: center;
+  max-width: 700px;
+  position: relative;
+  z-index: 1;
+}
+
+.sparkle {
+  color: var(--pink);
+  font-size: 30px;
+  animation: spin 5s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.small {
+  margin-top: 15px;
+  color: #ffc4d2;
+  font-family: "Caveat", cursive;
+  font-size: 32px;
+}
+
+.question h2 {
+  font-family: "Caveat", cursive;
+  font-size: clamp(65px, 12vw, 120px);
+  line-height: .82;
+  margin: 20px 0;
+}
+
+.question h2 strong {
+  color: #ff668d;
+  font-weight: 700;
+}
+
+.question-sub {
+  color: #cbb7be;
+  font-size: 14px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  margin-top: 38px;
+  min-height: 60px;
+}
+
+.buttons button {
+  border: 0;
+  border-radius: 999px;
+  padding: 16px 32px;
+  font: 700 14px "Montserrat", sans-serif;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+
+.yes {
+  background: #ff4f81;
+  color: white;
+  box-shadow: 0 10px 35px rgba(255, 79, 129, .3);
+}
+
+.yes:hover {
+  transform: scale(1.06);
+}
+
+.no {
+  background: #49343c;
+  color: #cbb7be;
+}
+
+.tiny {
+  margin-top: 18px;
+  color: #79636b;
+  font-size: 10px;
+}
+
+.final {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 70px 20px;
+  text-align: center;
+  background:
+    radial-gradient(circle at center, rgba(255, 79, 129, .17), transparent 35%),
+    #fff8f5;
+}
+
+.final-content {
+  max-width: 650px;
+}
+
+.big-heart {
+  font-size: 90px;
+  color: var(--pink);
+  animation: heartbeat 1.2s infinite;
+  filter: drop-shadow(0 15px 30px rgba(255, 79, 129, .22));
+}
+
+.final h2 {
+  font-family: "Caveat", cursive;
+  font-size: clamp(58px, 10vw, 95px);
+  line-height: .9;
+  margin: 20px 0;
+}
+
+.final p:not(.eyebrow) {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.signature {
+  margin-top: 40px;
+  font-family: "Caveat", cursive;
+  font-size: 30px;
+  color: #765c65;
+}
+
+.signature strong {
+  color: var(--pink);
+  font-size: 42px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  place-items: center;
+  background: rgba(25, 10, 15, .75);
+  backdrop-filter: blur(8px);
+  z-index: 50;
+  padding: 20px;
+}
+
+.modal.show { display: grid; }
+
+.modal-card {
+  width: min(480px, 100%);
+  background: #fff8f5;
+  color: var(--ink);
+  border-radius: 30px;
+  padding: 50px 30px;
+  text-align: center;
+  box-shadow: 0 30px 100px rgba(0,0,0,.35);
+  animation: pop .45s cubic-bezier(.2,.9,.3,1.3);
+}
+
+@keyframes pop {
+  from { transform: scale(.65); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.confetti-heart {
+  font-size: 70px;
+  animation: heartbeat 1.1s infinite;
+}
+
+.modal-card h2 {
+  font-family: "Caveat", cursive;
+  font-size: 65px;
+  margin: 10px 0;
+}
+
+.modal-card p {
+  color: var(--muted);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: .8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  .hero h1 { font-size: 105px; }
+  .card { padding: 35px 28px; }
+  .buttons { flex-direction: column; }
+  .buttons button { width: 190px; }
+}

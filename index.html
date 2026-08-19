@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Pamella ❤️</title>
+  <meta name="description" content="Um pedido especial para a Pamella.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="hearts"></div>
+
+  <main>
+    <section class="hero">
+      <div class="glow"></div>
+      <p class="eyebrow">para uma pessoa muito especial</p>
+      <h1>Pamella<span>❤️</span></h1>
+      <p class="subtitle">Eu fiz esse cantinho da internet só para te fazer uma pergunta.</p>
+      <button class="start-btn" onclick="scrollToQuestion()">vem comigo ↓</button>
+    </section>
+
+    <section class="story">
+      <div class="card reveal">
+        <span class="number">01</span>
+        <h2>Eu poderia escrever mil coisas...</h2>
+        <p>
+          Poderia falar sobre o quanto você é especial, sobre o seu jeito,
+          sobre os momentos que me fazem sorrir e sobre todas as pequenas
+          coisas que tornam você diferente de qualquer outra pessoa.
+        </p>
+      </div>
+
+      <div class="card dark reveal">
+        <span class="number">02</span>
+        <h2>Mas acho que existe uma coisa mais importante.</h2>
+        <p>
+          Eu gosto de ter você por perto. Gosto de conversar com você,
+          de pensar em você e, principalmente, gosto da ideia de poder
+          construir momentos cada vez mais especiais ao seu lado.
+        </p>
+      </div>
+
+      <div class="card highlight reveal">
+        <span class="number">03</span>
+        <h2>Então eu fiz isso.</h2>
+        <p>
+          Porque algumas perguntas merecem mais do que uma simples mensagem.
+          Merecem um momento. Uma lembrança. Uma história para guardar.
+        </p>
+      </div>
+    </section>
+
+    <section class="question" id="question">
+      <div class="question-box reveal">
+        <div class="sparkle">✦</div>
+        <p class="small">Pamella,</p>
+        <h2>quer ser minha<br><strong>namorada?</strong></h2>
+        <p class="question-sub">E transformar esse "talvez" em uma história nossa? ❤️</p>
+
+        <div class="buttons">
+          <button class="yes" onclick="sayYes()">SIM! ❤️</button>
+          <button class="no" id="noBtn">não</button>
+        </div>
+
+        <p class="tiny">P.S.: o botão "não" é meio tímido...</p>
+      </div>
+    </section>
+
+    <section class="final" id="final">
+      <div class="final-content">
+        <div class="big-heart">♥</div>
+        <p class="eyebrow">eu sabia que você escolheria isso</p>
+        <h2>Então agora é oficial.</h2>
+        <p>Pamella, que essa seja só a primeira página de uma história muito bonita. ❤️</p>
+        <div class="signature">com carinho,<br><strong>Lucas</strong></div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="modal">
+    <div class="modal-card">
+      <div class="confetti-heart">❤️</div>
+      <h2>AAAAA! ❤️</h2>
+      <p>Você acabou de deixar alguém muito feliz.</p>
+      <button onclick="closeModal()">continuar ↓</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
