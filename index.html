@@ -11,6 +11,19 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <audio id="bgMusic" loop preload="metadata">
+    <!-- Coloque seu arquivo de música em assets/musica.mp3 -->
+    <source src="assets/musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="music-control" id="musicControl">
+    <button id="musicBtn" aria-label="Tocar música">♫</button>
+    <div>
+      <strong id="musicStatus">Música</strong>
+      <span>Clique para tocar</span>
+    </div>
+  </div>
+
   <div id="hearts"></div>
 
   <main>
@@ -19,10 +32,10 @@
       <p class="eyebrow">para uma pessoa muito especial</p>
       <h1>Pamella<span>❤️</span></h1>
       <p class="subtitle">Eu fiz esse cantinho da internet só para te fazer uma pergunta.</p>
-      <button class="start-btn" onclick="scrollToQuestion()">vem comigo ↓</button>
+      <button class="start-btn" onclick="scrollToSection('story')">vem comigo ↓</button>
     </section>
 
-    <section class="story">
+    <section class="story" id="story">
       <div class="card reveal">
         <span class="number">01</span>
         <h2>Eu poderia escrever mil coisas...</h2>
@@ -45,11 +58,39 @@
 
       <div class="card highlight reveal">
         <span class="number">03</span>
-        <h2>Então eu fiz isso.</h2>
+        <h2>Antes do pedido...</h2>
         <p>
-          Porque algumas perguntas merecem mais do que uma simples mensagem.
-          Merecem um momento. Uma lembrança. Uma história para guardar.
+          Resolvi fazer um pequeno quiz. Não vale pesquisar, hein?
+          É só para descontrair antes da parte importante. 😌
         </p>
+        <button class="pink-btn" onclick="scrollToSection('quiz')">fazer o quiz →</button>
+      </div>
+    </section>
+
+    <section class="quiz-section" id="quiz">
+      <div class="quiz-wrap reveal">
+        <p class="eyebrow">momento de descontração</p>
+        <h2>Quiz da Pamella</h2>
+        <p class="quiz-intro">Vamos ver se você consegue acertar essas. ❤️</p>
+
+        <div class="quiz-card" id="quizCard">
+          <div class="quiz-progress">
+            <span id="quizNumber">1 / 5</span>
+            <div><i id="progressBar"></i></div>
+          </div>
+
+          <h3 id="quizQuestion"></h3>
+          <div id="quizOptions" class="quiz-options"></div>
+          <p id="quizFeedback" class="quiz-feedback"></p>
+          <button id="nextQuestion" class="pink-btn next-btn" hidden>próxima →</button>
+        </div>
+
+        <div class="quiz-result" id="quizResult" hidden>
+          <div class="result-heart">❤️</div>
+          <h3 id="resultTitle"></h3>
+          <p id="resultText"></p>
+          <button class="pink-btn" onclick="scrollToSection('question')">agora vem a pergunta de verdade →</button>
+        </div>
       </div>
     </section>
 
